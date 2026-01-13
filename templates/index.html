@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🎮 Workshop Backend</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #667eea; text-align: center; }
+        h2 { color: #764ba2; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .exercice {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .exercice h3 { margin-top: 0; color: #333; }
+        .url {
+            background: #e9ecef;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        a { color: #667eea; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .emoji { font-size: 1.5em; }
+        .tip {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .locked {
+            opacity: 0.5;
+            border-left-color: #ccc;
+        }
+        .locked .url a {
+            color: #999;
+            pointer-events: none;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        .badge-todo { background: #ffc107; color: #333; }
+        .badge-done { background: #28a745; color: white; }
+        .steps {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .steps h3 { color: #2e7d32; margin-top: 0; }
+        .steps ol { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Workshop Backend pour Collégiens</h1>
+        <p style="text-align: center; font-size: 1.2em;">
+            Bienvenue ! Suis les étapes et débloque chaque exercice un par un.
+        </p>
+
+        <h2>📚 C'est quoi un serveur Backend ?</h2>
+        <p>
+            Imagine un <strong>restaurant</strong> 🍕<br>
+            👤 <strong>Toi</strong> = Le client (navigateur web)<br>
+            📝 <strong>Ta commande</strong> = L'URL que tu tapes<br>
+            👨‍🍳 <strong>Le serveur</strong> = Ce programme Python<br>
+            🍽️ <strong>Le plat</strong> = La réponse affichée !
+        </p>
+
+        <div class="steps">
+            <h3>🚀 Comment avancer dans le Dojo ?</h3>
+            <ol>
+                <li>Ouvre le fichier <code>main.py</code></li>
+                <li>Trouve la section de l'exercice à débloquer</li>
+                <li>Décommente le code (enlève les <code>#</code>)</li>
+                <li>Sauvegarde (<code>Ctrl+S</code>) et rafraîchis la page (<code>F5</code>)</li>
+                <li>Teste le lien ci-dessous !</li>
+            </ol>
+        </div>
+
+        <h2>🎯 Les Exercices</h2>
+
+        <!-- EXERCICE 1 -->
+        <div class="exercice">
+            <h3>
+                <span class="emoji">🌍</span> Exercice 1 : Hello World
+                <span class="badge badge-todo">À débloquer</span>
+            </h3>
+            <p>Le serveur te dit bonjour ! C'est le premier pas de tout développeur.</p>
+            <div class="url">
+                <a href="/exercice1/hello">/exercice1/hello</a>
+            </div>
+            <p class="tip">
+                💡 <strong>Fichiers à modifier :</strong><br>
+                1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 1<br>
+                2. <code>exercices/exercice1_hello.py</code> → Découvrir le code
+            </p>
+        </div>
+
+        <!-- EXERCICE 2 -->
+        <div class="exercice">
+            <h3>
+                <span class="emoji">🧮</span> Exercice 2 : Addition
+                <span class="badge badge-todo">À débloquer</span>
+            </h3>
+            <p>Le serveur additionne deux nombres pour toi !</p>
+            <div class="url">
+                <a href="/exercice2/addition?a=5&b=3">/exercice2/addition?a=5&b=3</a>
+            </div>
+            <p>Essaie de changer les nombres dans l'URL !</p>
+            <p class="tip">
+                💡 <strong>Fichiers à modifier :</strong><br>
+                1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 2<br>
+                2. <code>exercices/exercice2_addition.py</code> → Comprendre les paramètres URL
+            </p>
+        </div>
+
+        <!-- EXERCICE 3 -->
+        <div class="exercice">
+            <h3>
+                <span class="emoji">✨</span> Exercice 3 : Majuscules
+                <span class="badge badge-todo">À débloquer</span>
+            </h3>
+            <p>Le serveur transforme ton texte en MAJUSCULES !</p>
+            <div class="url">
+                <a href="/exercice3/majuscules?texte=bonjour">/exercice3/majuscules?texte=bonjour</a>
+            </div>
+            <p>Essaie avec ton prénom !</p>
+            <p class="tip">
+                💡 <strong>Fichiers à modifier :</strong><br>
+                1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 3<br>
+                2. <code>exercices/exercice3_majuscules.py</code> → Découvrir .upper()
+            </p>
+        </div>
+
+        <!-- EXERCICE 4 -->
+        <div class="exercice">
+            <h3>
+                <span class="emoji">🔄</span> Exercice 4 : Inverser
+                <span class="badge badge-todo">À débloquer</span>
+            </h3>
+            <p>Le serveur inverse ton texte !</p>
+            <div class="url">
+                <a href="/exercice4/inverser?texte=python">/exercice4/inverser?texte=python</a>
+            </div>
+            <p>Trouve un mot palindrome (qui se lit pareil dans les deux sens) !</p>
+            <p class="tip">
+                💡 <strong>Fichiers à modifier :</strong><br>
+                1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 4<br>
+                2. <code>exercices/exercice4_inverser.py</code> → Découvrir [::-1]
+            </p>
+        </div>
+
+        <!-- EXERCICE 5 -->
+        <div class="exercice">
+            <h3>
+                <span class="emoji">🎂</span> Exercice 5 : Âge en jours
+                <span class="badge badge-todo">À débloquer</span>
+            </h3>
+            <p>Le serveur calcule combien de jours tu as vécu !</p>
+            <div class="url">
+                <a href="/exercice5/age?ans=13">/exercice5/age?ans=13</a>
+            </div>
+            <p>Mets ton vrai âge pour voir !</p>
+            <p class="tip">
+                💡 <strong>Fichiers à modifier :</strong><br>
+                1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 5<br>
+                2. <code>exercices/exercice5_age.py</code> → Faire des calculs
+            </p>
+        </div>
+
+        <h2>🏆 Défis Bonus</h2>
+        <p>Tu as fini les 5 exercices ? Crée tes propres endpoints :</p>
+        <ul>
+            <li>➖ <strong>/soustraction</strong> - Soustraire deux nombres</li>
+            <li>✖️ <strong>/multiplication</strong> - Multiplier deux nombres</li>
+            <li>🔢 <strong>/compter</strong> - Compter les lettres d'un mot</li>
+            <li>👋 <strong>/bonjour?nom=Lucas</strong> - Dire bonjour à quelqu'un</li>
+        </ul>
+        <p class="tip">💡 Chaque fichier d'exercice contient un défi commenté à la fin !</p>
+
+        <h2>❓ Aide</h2>
+        <p>
+            <strong>Ça ne marche pas ?</strong><br>
+            ✅ Vérifie que tu as bien enlevé les <code>#</code> devant le code<br>
+            ✅ Vérifie que tu as sauvegardé (<code>Ctrl+S</code>)<br>
+            ✅ Rafraîchis la page (<code>F5</code>)<br>
+            ✅ Regarde le terminal pour voir les erreurs
+        </p>
+    </div>
+</body>
+</html>
+
