@@ -46,14 +46,6 @@
             border-radius: 5px;
             margin: 10px 0;
         }
-        .locked {
-            opacity: 0.5;
-            border-left-color: #ccc;
-        }
-        .locked .url a {
-            color: #999;
-            pointer-events: none;
-        }
         .badge {
             display: inline-block;
             padding: 3px 8px;
@@ -72,6 +64,20 @@
         }
         .steps h3 { color: #2e7d32; margin-top: 0; }
         .steps ol { margin-bottom: 0; }
+        /* UI Testeur */
+        .tester { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; margin-top: 10px; }
+        .tester h4 { margin: 0 0 10px 0; color: #444; }
+        .tester .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .tester label { font-size: 0.9em; color: #555; }
+        .tester input { padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; }
+        .tester button { background: #667eea; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+        .tester button:hover { background: #5a67d8; }
+        .result { background: #f1f5f9; border: 1px dashed #94a3b8; padding: 10px; border-radius: 8px; margin-top: 10px; min-height: 30px; }
+        .muted { color: #6b7280; font-size: 0.9em; }
+        .error { color: #b91c1c; }
+        .success { color: #065f46; }
+        .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 6px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -97,7 +103,7 @@
                 <li>Trouve la section de l'exercice à débloquer</li>
                 <li>Décommente le code (enlève les <code>#</code>)</li>
                 <li>Sauvegarde (<code>Ctrl+S</code>) et rafraîchis la page (<code>F5</code>)</li>
-                <li>Teste le lien ci-dessous !</li>
+                <li>Teste le lien ci-dessous ou utilise le testeur d'API !</li>
             </ol>
         </div>
 
@@ -112,6 +118,14 @@
             <p>Le serveur te dit bonjour ! C'est le premier pas de tout développeur.</p>
             <div class="url">
                 <a href="/exercice1/hello">/exercice1/hello</a>
+            </div>
+            <div class="tester" id="tester-ex1">
+                <h4>🧪 Testeur d'API</h4>
+                <div class="row">
+                    <button id="ex1_btn"><span class="btn-text">Tester</span></button>
+                    <span class="muted">Appelle GET /exercice1/hello</span>
+                </div>
+                <div class="result" id="ex1_result">Résultat affiché ici…</div>
             </div>
             <p class="tip">
                 💡 <strong>Fichiers à modifier :</strong><br>
@@ -130,7 +144,15 @@
             <div class="url">
                 <a href="/exercice2/addition?a=5&b=3">/exercice2/addition?a=5&b=3</a>
             </div>
-            <p>Essaie de changer les nombres dans l'URL !</p>
+            <div class="tester" id="tester-ex2">
+                <h4>🧪 Testeur d'API</h4>
+                <form id="ex2_form" class="row">
+                    <label>a <input id="ex2_a" type="number" value="5" /></label>
+                    <label>b <input id="ex2_b" type="number" value="3" /></label>
+                    <button type="submit"><span class="btn-text">Tester</span></button>
+                </form>
+                <div class="result" id="ex2_result">Résultat affiché ici…</div>
+            </div>
             <p class="tip">
                 💡 <strong>Fichiers à modifier :</strong><br>
                 1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 2<br>
@@ -148,7 +170,14 @@
             <div class="url">
                 <a href="/exercice3/majuscules?texte=bonjour">/exercice3/majuscules?texte=bonjour</a>
             </div>
-            <p>Essaie avec ton prénom !</p>
+            <div class="tester" id="tester-ex3">
+                <h4>🧪 Testeur d'API</h4>
+                <form id="ex3_form" class="row">
+                    <label>texte <input id="ex3_texte" type="text" value="bonjour" /></label>
+                    <button type="submit"><span class="btn-text">Tester</span></button>
+                </form>
+                <div class="result" id="ex3_result">Résultat affiché ici…</div>
+            </div>
             <p class="tip">
                 💡 <strong>Fichiers à modifier :</strong><br>
                 1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 3<br>
@@ -166,7 +195,14 @@
             <div class="url">
                 <a href="/exercice4/inverser?texte=python">/exercice4/inverser?texte=python</a>
             </div>
-            <p>Trouve un mot palindrome (qui se lit pareil dans les deux sens) !</p>
+            <div class="tester" id="tester-ex4">
+                <h4>🧪 Testeur d'API</h4>
+                <form id="ex4_form" class="row">
+                    <label>texte <input id="ex4_texte" type="text" value="python" /></label>
+                    <button type="submit"><span class="btn-text">Tester</span></button>
+                </form>
+                <div class="result" id="ex4_result">Résultat affiché ici…</div>
+            </div>
             <p class="tip">
                 💡 <strong>Fichiers à modifier :</strong><br>
                 1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 4<br>
@@ -184,7 +220,14 @@
             <div class="url">
                 <a href="/exercice5/age?ans=13">/exercice5/age?ans=13</a>
             </div>
-            <p>Mets ton vrai âge pour voir !</p>
+            <div class="tester" id="tester-ex5">
+                <h4>🧪 Testeur d'API</h4>
+                <form id="ex5_form" class="row">
+                    <label>ans <input id="ex5_ans" type="number" value="13" /></label>
+                    <button type="submit"><span class="btn-text">Tester</span></button>
+                </form>
+                <div class="result" id="ex5_result">Résultat affiché ici…</div>
+            </div>
             <p class="tip">
                 💡 <strong>Fichiers à modifier :</strong><br>
                 1. <code>main.py</code> → Décommenter l'import et le register de l'exercice 5<br>
@@ -211,6 +254,109 @@
             ✅ Regarde le terminal pour voir les erreurs
         </p>
     </div>
+
+    <script>
+    // Utilitaires pour le testeur d'API
+    function setLoading(button, loading) {
+        const text = button.querySelector('.btn-text');
+        if (!text) return;
+        if (loading) {
+            button.disabled = true;
+            text.innerHTML = '<span class="spinner"></span>Chargement…';
+        } else {
+            button.disabled = false;
+            text.textContent = 'Tester';
+        }
+    }
+
+    async function callEndpoint(url, resultEl) {
+        resultEl.innerHTML = '<span class="muted">Appel en cours…</span>';
+        try {
+            const resp = await fetch(url, { method: 'GET' });
+            const body = await resp.text();
+            if (!resp.ok) {
+                if (resp.status === 404) {
+                    resultEl.innerHTML = '<span class="error">🚧 Exercice non activé (404). Ouvre <code>main.py</code> et décommente les 2 lignes de cet exercice, puis sauvegarde et rafraîchis.</span>';
+                } else {
+                    resultEl.innerHTML = `<span class="error">Erreur ${resp.status} — vérifie la console du serveur.</span>`;
+                }
+                return;
+            }
+            // On affiche tel quel: les exercices renvoient du HTML
+            resultEl.innerHTML = body;
+        } catch (e) {
+            resultEl.innerHTML = `<span class="error">Erreur réseau: ${e}</span>`;
+        }
+    }
+
+    // Exercice 1
+    const ex1Btn = document.getElementById('ex1_btn');
+    const ex1Res = document.getElementById('ex1_result');
+    if (ex1Btn && ex1Res) {
+        ex1Btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            setLoading(ex1Btn, true);
+            await callEndpoint('/exercice1/hello', ex1Res);
+            setLoading(ex1Btn, false);
+        });
+    }
+
+    // Exercice 2
+    const ex2Form = document.getElementById('ex2_form');
+    const ex2Res = document.getElementById('ex2_result');
+    if (ex2Form && ex2Res) {
+        ex2Form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const a = document.getElementById('ex2_a').value || 0;
+            const b = document.getElementById('ex2_b').value || 0;
+            const btn = ex2Form.querySelector('button');
+            setLoading(btn, true);
+            await callEndpoint(`/exercice2/addition?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`, ex2Res);
+            setLoading(btn, false);
+        });
+    }
+
+    // Exercice 3
+    const ex3Form = document.getElementById('ex3_form');
+    const ex3Res = document.getElementById('ex3_result');
+    if (ex3Form && ex3Res) {
+        ex3Form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const texte = document.getElementById('ex3_texte').value || '';
+            const btn = ex3Form.querySelector('button');
+            setLoading(btn, true);
+            await callEndpoint(`/exercice3/majuscules?texte=${encodeURIComponent(texte)}`, ex3Res);
+            setLoading(btn, false);
+        });
+    }
+
+    // Exercice 4
+    const ex4Form = document.getElementById('ex4_form');
+    const ex4Res = document.getElementById('ex4_result');
+    if (ex4Form && ex4Res) {
+        ex4Form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const texte = document.getElementById('ex4_texte').value || '';
+            const btn = ex4Form.querySelector('button');
+            setLoading(btn, true);
+            await callEndpoint(`/exercice4/inverser?texte=${encodeURIComponent(texte)}`, ex4Res);
+            setLoading(btn, false);
+        });
+    }
+
+    // Exercice 5
+    const ex5Form = document.getElementById('ex5_form');
+    const ex5Res = document.getElementById('ex5_result');
+    if (ex5Form && ex5Res) {
+        ex5Form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ans = document.getElementById('ex5_ans').value || 0;
+            const btn = ex5Form.querySelector('button');
+            setLoading(btn, true);
+            await callEndpoint(`/exercice5/age?ans=${encodeURIComponent(ans)}`, ex5Res);
+            setLoading(btn, false);
+        });
+    }
+    </script>
 </body>
 </html>
-
