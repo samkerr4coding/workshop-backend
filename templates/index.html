@@ -78,6 +78,13 @@
         .success { color: #065f46; }
         .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 6px; }
         @keyframes spin { to { transform: rotate(360deg); } }
+        /* Diagramme Frontend ↔ Backend */
+        .diagram { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 20px 0; }
+        .diagram .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .diagram .box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; min-width: 180px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .diagram .arrow { font-size: 22px; color: #475569; }
+        .diagram .legend { margin-top: 10px; font-size: 0.9em; color: #475569; }
+        .diagram .legend code { background: #e2e8f0; padding: 2px 6px; border-radius: 6px; }
     </style>
 </head>
 <body>
@@ -96,15 +103,34 @@
             🍽️ <strong>Le plat</strong> = La réponse affichée !
         </p>
 
-        <div class="steps">
-            <h3>🚀 Comment avancer dans le Dojo ?</h3>
-            <ol>
-                <li>Ouvre le fichier <code>main.py</code></li>
-                <li>Trouve la section de l'exercice à débloquer</li>
-                <li>Décommente le code (enlève les <code>#</code>)</li>
-                <li>Sauvegarde (<code>Ctrl+S</code>) et rafraîchis la page (<code>F5</code>)</li>
-                <li>Teste le lien ci-dessous ou utilise le testeur d'API !</li>
-            </ol>
+        <h2>🗺️ Schéma Frontend ↔ Backend</h2>
+        <div class="diagram">
+            <div class="row">
+                <div class="box">
+                    <strong>Navigateur</strong><br>
+                    <span class="muted">Front-end</span>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="box">
+                    <strong>Requête HTTP</strong><br>
+                    <span class="muted">URL + paramètres</span>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="box">
+                    <strong>Serveur Flask</strong><br>
+                    <span class="muted">Back-end</span>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="box">
+                    <strong>Réponse</strong><br>
+                    <span class="muted">HTML ou texte</span>
+                </div>
+            </div>
+            <div class="legend">
+                Exemple: <code>http://localhost:5000/exercice2/addition?a=5&b=3</code><br>
+                - <strong>Route</strong>: <code>/exercice2/addition</code> • <strong>Paramètres</strong>: <code>?a=5&b=3</code><br>
+                - <strong>Aller</strong>: requête ➜ <strong>Retour</strong>: réponse
+            </div>
         </div>
 
         <h2>🎯 Les Exercices</h2>
