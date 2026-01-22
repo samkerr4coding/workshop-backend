@@ -1,5 +1,15 @@
 # 🎮 Workshop Backend pour Collégiens
 
+## 📚 Guides utiles
+- Installation pas à pas : [INSTALLATION.md](INSTALLATION.md)
+- Parcours des exercices : [EXERCICES.md](EXERCICES.md)
+- Définitions (glossaire) : [DEFINITIONS.md](DEFINITIONS.md)
+- Aide et dépannage : [AIDE.md](AIDE.md)
+- Guide animateur : [GUIDE_ANIMATEUR.md](GUIDE_ANIMATEUR.md)
+- Quiz final : [QUIZ.md](QUIZ.md)
+
+---
+
 ## 🎯 Objectif
 Apprendre à créer un **serveur web** en débloquant les exercices un par un !
 
